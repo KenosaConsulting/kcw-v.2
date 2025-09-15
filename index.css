@@ -1,0 +1,581 @@
+/* ============================================
+   COSMIC THEME - Stellar Atmosphere Design System
+   ============================================ */
+
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* ============================================
+   ROOT VARIABLES - Deep Space Color Palette
+   ============================================ */
+:root {
+  --cosmic-void: 5, 5, 15;
+  --nebula-purple: 88, 28, 135;
+  --stellar-blue: 59, 130, 246;
+  --aurora-cyan: 34, 211, 238;
+  --star-white: 248, 250, 252;
+  --cosmic-glow: 147, 51, 234;
+  --metallic-silver: 148, 163, 184;
+  --chrome-accent: 203, 213, 225;
+}
+
+/* ============================================
+   COSMIC BACKGROUNDS & EFFECTS
+   ============================================ */
+
+/* Deep space gradient backgrounds */
+.cosmic-gradient {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--cosmic-void)) 0%,
+    rgb(var(--nebula-purple) / 0.3) 50%,
+    rgb(var(--stellar-blue) / 0.2) 100%
+  );
+}
+
+.aurora-gradient {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--aurora-cyan), 0.1),
+    rgba(var(--cosmic-glow), 0.1),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: aurora-sweep 8s ease-in-out infinite;
+}
+
+@keyframes aurora-sweep {
+  0%, 100% { background-position: -200% 0; }
+  50% { background-position: 200% 0; }
+}
+
+/* ============================================
+   GLASSMORPHISM - Cosmic Glass Panels
+   ============================================ */
+
+.cosmic-glass {
+  background: rgba(var(--cosmic-void), 0.4);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid rgba(var(--stellar-blue), 0.2);
+  box-shadow: 
+    0 8px 32px rgba(var(--cosmic-glow), 0.1),
+    inset 0 1px 0 rgba(var(--star-white), 0.1);
+}
+
+.cosmic-glass-dark {
+  background: rgba(var(--cosmic-void), 0.7);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  border: 1px solid rgba(var(--stellar-blue), 0.15);
+  box-shadow: 
+    0 20px 40px rgba(var(--cosmic-void), 0.8),
+    inset 0 1px 0 rgba(var(--chrome-accent), 0.05);
+}
+
+.glassmorphic-card {
+  background: rgba(var(--cosmic-void), 0.5);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(var(--stellar-blue), 0.15);
+  box-shadow: 
+    0 8px 32px rgba(var(--nebula-purple), 0.2),
+    inset 0 1px 0 rgba(var(--star-white), 0.05);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.glassmorphic-card:hover {
+  border-color: rgba(var(--aurora-cyan), 0.3);
+  box-shadow: 
+    0 12px 40px rgba(var(--stellar-blue), 0.3),
+    0 0 60px rgba(var(--cosmic-glow), 0.1),
+    inset 0 1px 0 rgba(var(--star-white), 0.1);
+  transform: translateY(-2px);
+}
+
+/* Navigation with aurora underglow */
+.glassmorphic-nav {
+  background: rgba(var(--cosmic-void), 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(var(--stellar-blue), 0.1);
+  position: relative;
+}
+
+.glassmorphic-nav::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--aurora-cyan), 0.5),
+    rgba(var(--cosmic-glow), 0.5),
+    transparent
+  );
+  animation: aurora-sweep 6s ease-in-out infinite;
+}
+
+.glassmorphic-nav.scrolled {
+  background: rgba(var(--cosmic-void), 0.95);
+  box-shadow: 
+    0 4px 20px rgba(var(--cosmic-void), 0.5),
+    0 0 40px rgba(var(--stellar-blue), 0.05);
+}
+
+/* ============================================
+   STELLAR BUTTONS & INTERACTIVE ELEMENTS
+   ============================================ */
+
+.stellar-button {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(var(--stellar-blue), 0.8),
+    rgba(var(--cosmic-glow), 0.6)
+  );
+  border: 1px solid rgba(var(--aurora-cyan), 0.3);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.stellar-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--star-white), 0.3),
+    transparent
+  );
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.stellar-button:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.stellar-button:hover {
+  box-shadow: 
+    0 0 30px rgba(var(--stellar-blue), 0.5),
+    0 0 60px rgba(var(--cosmic-glow), 0.3),
+    inset 0 0 20px rgba(var(--star-white), 0.1);
+  transform: translateY(-1px);
+}
+
+/* ============================================
+   COSMIC TEXT EFFECTS
+   ============================================ */
+
+.cosmic-text {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--star-white)),
+    rgb(var(--aurora-cyan)),
+    rgb(var(--stellar-blue))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stellar-glow {
+  text-shadow: 
+    0 0 20px rgba(var(--stellar-blue), 0.5),
+    0 0 40px rgba(var(--cosmic-glow), 0.3),
+    0 0 60px rgba(var(--aurora-cyan), 0.2);
+}
+
+.text-chrome {
+  background: linear-gradient(
+    180deg,
+    rgb(var(--chrome-accent)),
+    rgb(var(--metallic-silver)),
+    rgb(var(--chrome-accent))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(var(--cosmic-void), 0.3));
+}
+
+/* ============================================
+   ANIMATIONS - Smooth Cosmic Movements
+   ============================================ */
+
+@keyframes cosmic-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(10px, -10px) scale(1.02); }
+  66% { transform: translate(-10px, 5px) scale(0.98); }
+}
+
+@keyframes stellar-pulse {
+  0%, 100% { 
+    opacity: 1;
+    filter: brightness(1);
+  }
+  50% { 
+    opacity: 0.8;
+    filter: brightness(1.2);
+  }
+}
+
+@keyframes nebula-swirl {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes star-twinkle {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.animate-drift {
+  animation: cosmic-drift 20s ease-in-out infinite;
+}
+
+.animate-stellar-pulse {
+  animation: stellar-pulse 4s ease-in-out infinite;
+}
+
+.animate-nebula {
+  animation: nebula-swirl 30s linear infinite;
+}
+
+.animate-twinkle {
+  animation: star-twinkle 3s ease-in-out infinite;
+}
+
+/* ============================================
+   HOVER & INTERACTION STATES
+   ============================================ */
+
+.cosmic-hover {
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.cosmic-hover:hover {
+  transform: translateZ(0) scale(1.02);
+  filter: brightness(1.1);
+}
+
+.stellar-link {
+  position: relative;
+  color: rgb(var(--aurora-cyan));
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.stellar-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--stellar-blue)),
+    rgb(var(--cosmic-glow))
+  );
+  transition: width 0.3s ease;
+}
+
+.stellar-link:hover::after {
+  width: 100%;
+}
+
+.stellar-link:hover {
+  color: rgb(var(--star-white));
+  text-shadow: 0 0 20px rgba(var(--aurora-cyan), 0.5);
+}
+
+/* ============================================
+   COSMIC CARDS & CONTAINERS
+   ============================================ */
+
+.cosmic-card {
+  background: rgba(var(--cosmic-void), 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(var(--stellar-blue), 0.1);
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cosmic-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--cosmic-glow), 0.1) 0%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.cosmic-card:hover::before {
+  opacity: 1;
+}
+
+/* ============================================
+   SCROLLBAR STYLING - Cosmic Theme
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(var(--cosmic-void), 0.5);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--stellar-blue), 0.6),
+    rgba(var(--cosmic-glow), 0.4)
+  );
+  border-radius: 5px;
+  border: 1px solid rgba(var(--aurora-cyan), 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(var(--stellar-blue), 0.8),
+    rgba(var(--cosmic-glow), 0.6)
+  );
+  box-shadow: 0 0 10px rgba(var(--stellar-blue), 0.5);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--stellar-blue), 0.5) rgba(var(--cosmic-void), 0.3);
+}
+
+/* ============================================
+   LOADING & SKELETON STATES
+   ============================================ */
+
+.cosmic-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(var(--cosmic-void), 0.8) 0%,
+    rgba(var(--stellar-blue), 0.2) 50%,
+    rgba(var(--cosmic-void), 0.8) 100%
+  );
+  background-size: 200% 100%;
+  animation: cosmic-shimmer 2s ease-in-out infinite;
+}
+
+@keyframes cosmic-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+.border-cosmic {
+  border: 1px solid rgba(var(--stellar-blue), 0.2);
+}
+
+.glow-sm {
+  box-shadow: 0 0 20px rgba(var(--stellar-blue), 0.3);
+}
+
+.glow-md {
+  box-shadow: 0 0 40px rgba(var(--stellar-blue), 0.4);
+}
+
+.glow-lg {
+  box-shadow: 
+    0 0 60px rgba(var(--stellar-blue), 0.5),
+    0 0 120px rgba(var(--cosmic-glow), 0.3);
+}
+
+.text-shadow-cosmic {
+  text-shadow: 
+    0 2px 10px rgba(var(--cosmic-void), 0.8),
+    0 0 30px rgba(var(--stellar-blue), 0.3);
+}
+
+/* Sharp corners for cosmic geometry */
+.sharp-corners { border-radius: 4px; }
+.medium-corners { border-radius: 8px; }
+
+/* Spacing for astronomical scale */
+.space-y-cosmic > * + * { margin-top: 3rem; }
+.space-x-cosmic > * + * { margin-left: 2rem; }
+
+/* ============================================
+   RESPONSIVE OPTIMIZATIONS
+   ============================================ */
+
+@media (max-width: 768px) {
+  .cosmic-glass,
+  .cosmic-glass-dark {
+    backdrop-filter: blur(12px) saturate(150%);
+    -webkit-backdrop-filter: blur(12px) saturate(150%);
+  }
+  
+  .stellar-button:hover::before {
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   CONSTELLATION CONNECTORS
+   ============================================ */
+
+.constellation-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(var(--stellar-blue), 0.3),
+    transparent
+  );
+  transform-origin: left center;
+  animation: pulse-line 4s ease-in-out infinite;
+}
+
+@keyframes pulse-line {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.8; }
+}
+
+/* ============================================
+   COSMIC FORM ELEMENTS
+   ============================================ */
+
+.cosmic-input {
+  background: rgba(var(--cosmic-void), 0.6);
+  border: 1px solid rgba(var(--stellar-blue), 0.2);
+  border-radius: 6px;
+  color: rgb(var(--star-white));
+  transition: all 0.3s ease;
+  padding: 0.75rem 1rem;
+}
+
+.cosmic-input:focus {
+  outline: none;
+  border-color: rgba(var(--aurora-cyan), 0.5);
+  box-shadow: 
+    0 0 0 3px rgba(var(--stellar-blue), 0.1),
+    0 0 20px rgba(var(--cosmic-glow), 0.2);
+  background: rgba(var(--cosmic-void), 0.8);
+}
+
+.cosmic-input::placeholder {
+  color: rgba(var(--metallic-silver), 0.5);
+}
+
+/* ============================================
+   STELLAR BADGES & CHIPS
+   ============================================ */
+
+.stellar-badge {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--stellar-blue), 0.2),
+    rgba(var(--cosmic-glow), 0.1)
+  );
+  border: 1px solid rgba(var(--aurora-cyan), 0.3);
+  border-radius: 4px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgb(var(--aurora-cyan));
+  display: inline-block;
+}
+
+/* ============================================
+   PARALLAX DEPTH LAYERS
+   ============================================ */
+
+.parallax-slow {
+  transform: translateZ(-2px) scale(1.2);
+}
+
+.parallax-medium {
+  transform: translateZ(-1px) scale(1.1);
+}
+
+.parallax-fast {
+  transform: translateZ(0) scale(1);
+}
+
+/* ============================================
+   CURSOR EFFECTS
+   ============================================ */
+
+.cursor-glow {
+  position: fixed;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--stellar-blue), 0.3),
+    transparent
+  );
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+  mix-blend-mode: screen;
+}
+
+/* ============================================
+   HIGH CONTRAST ACCESSIBILITY
+   ============================================ */
+
+@media (prefers-contrast: high) {
+  .cosmic-glass,
+  .cosmic-glass-dark {
+    background: rgba(var(--cosmic-void), 0.95);
+    border: 2px solid rgb(var(--stellar-blue));
+  }
+  
+  .cosmic-text {
+    -webkit-text-fill-color: rgb(var(--star-white));
+    text-shadow: 0 0 4px rgba(var(--cosmic-void), 1);
+  }
+}
